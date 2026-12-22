@@ -161,17 +161,17 @@ function isoSeconds(iso: string): number {
 }
 
 // Every lesson of a long video needs the same captions, so keep the last few.
-const captions = new Map<string, Promise<Cue[]>>();
+// Finished results only: on Cloudflare a request can't wait on another request's fetch.
+const captions = new Map<string, Cue[]>();
 
 /** Caption cues for a video, or an empty list when it has none. */
-export function getCaptions(id: string): Promise<Cue[]> {
+export async function getCaptions(id: string): Promise<Cue[]> {
   const cached = captions.get(id);
   if (cached) return cached;
-  const request = fetchCaptions(id);
-  captions.set(id, request);
-  request.catch(() => captions.delete(id));
-  if (captions.size > 20) captions.delete(captions.keys().next().value!);
-  return request;
+  const cues = await fetchCaptions(id);
+  captions.set(id, cues);
+  if (captions.size > 5) captions.delete(captions.keys().next().value!);
+  return cues;
 }
 
 async function fetchCaptions(id: string): Promise<Cue[]> {

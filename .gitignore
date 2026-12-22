@@ -5,3 +5,6 @@ node_modules
 .hallmark
 *.tsbuildinfo
 next-env.d.ts
+.open-next
+.wrangler
+.dev.vars*

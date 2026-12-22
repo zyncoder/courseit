@@ -21,6 +21,17 @@ npm run dev
 
 `npm test` runs the unit tests, `npm run typecheck` the types, `npm run build` the production build.
 
+## Deploy to Cloudflare Workers
+
+In the Worker's build settings, set:
+
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx wrangler deploy`
+
+Don't use `npm run build` as the build command: it builds for Node, and the deploy then fails with "Could not find compiled Open Next config". Add the two API keys as secrets under the Worker's own Variables and Secrets, not the build's.
+
+From your own machine, `npm run deploy` does both steps, and `npm run preview` runs the Workers build locally.
+
 ## How it works
 
 - **Ingestion** (`lib/youtube.ts`, `lib/build-course.ts`): creator chapters come from the description. Without them, Claude finds topic changes in the captions. Without captions or a key, the video is cut into even parts of about 15 minutes. Chapters under 2 minutes are joined to a neighbour.

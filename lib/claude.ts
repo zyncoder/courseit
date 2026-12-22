@@ -9,11 +9,8 @@ const MODEL = "claude-opus-5-6";
 
 export const isConfigured = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 
-let client: Anthropic | undefined;
-
 async function ask<T>(schema: z.ZodType<T>, system: string, prompt: string): Promise<T> {
-  client ??= new Anthropic();
-  const response = await client.beta.messages
+  const response = await new Anthropic().beta.messages
     .stream({
       model: MODEL,
       max_tokens: 32_000,
