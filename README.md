@@ -32,7 +32,7 @@ npm run dev
 ## Before going public
 
 - **`/api/quiz` and `/api/course` have no sign-in or rate limit, and they spend Claude credits.** Add one.
-- YouTube has no official API for reading other people's captions, so captions use an unofficial endpoint. YouTube can change it, and often blocks cloud servers. Lessons still work then, but without quizzes.
+- YouTube has no official API for reading other people's captions, so captions use an unofficial endpoint. YouTube can change it, and often blocks cloud servers. With `YOUTUBE_API_KEY` set, courses still work then, but without quizzes. Without it, single videos fail too, and only playlists load.
 - Videos without captions are not transcribed (the PRD's Whisper fallback). That needs a background worker and the video's audio.
 - YouTube still draws its own title bar, and may suggest videos while paused. Its terms don't allow covering the player.
 - Claude Opus 5.6 needs an Anthropic organization with 30-day data retention.

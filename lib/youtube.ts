@@ -43,7 +43,8 @@ async function getPlayer(id: string): Promise<any> {
   const player = await innertube("player", ANDROID, { videoId: id, contentCheckOk: true, racyCheckOk: true });
   const { status, reason } = player.playabilityStatus ?? {};
   if (status === "LOGIN_REQUIRED" && /bot/i.test(reason ?? "")) {
-    throw new YouTubeError("YouTube is blocking this server. Try again later.");
+    if (!apiKey()) console.error("YouTube is blocking this server. Set YOUTUBE_API_KEY to read videos officially.");
+    throw new YouTubeError("YouTube isn’t letting this server read single videos. A playlist link may still work.");
   }
   if (status !== "OK") {
     throw new YouTubeError(`YouTube says this video can’t be played${reason ? `: ${reason}` : ""}.`);
